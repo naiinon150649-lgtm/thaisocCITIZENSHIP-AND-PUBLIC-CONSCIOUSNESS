@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Paper Memory: อัลบั้มความทรงจำ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Mitr:wght@200;300;400;500;600&family=Prompt:wght@200;300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===== LOADING ===== -->
+    <div id="loading-screen">
+        <div class="chibi-loading">
+            <div class="chibi">
+                <div class="chibi-ear left"></div>
+                <div class="chibi-ear right"></div>
+                <div class="chibi-head">
+                    <div class="chibi-eye left">
+                        <div class="chibi-pupil"></div>
+                    </div>
+                    <div class="chibi-eye right">
+                        <div class="chibi-pupil"></div>
+                    </div>
+                    <div class="chibi-cheek left"></div>
+                    <div class="chibi-cheek right"></div>
+                    <div class="chibi-mouth"></div>
+                </div>
+                <div class="chibi-body"></div>
+                <div class="chibi-arm left"></div>
+                <div class="chibi-arm right"></div>
+            </div>
+            <div class="chibi-shadow"></div>
+        </div>
+        <p class="loading-text">กำลังเปิดสมุดบันทึก...</p>
+        <div class="loading-bar-wrap">
+            <div id="loading-bar" class="loading-bar-fill"></div>
+        </div>
+        <p id="loading-percent" class="loading-pct">0%</p>
+    </div>
+
+    <!-- ===== WARNING ===== -->
+    <div id="warning-modal">
+        <div class="warning-box">
+            <div class="warning-chibi"><span class="text-5xl">🫧</span></div>
+            <h1 class="warning-title">ก่อนเข้าไปนะ...</h1>
+            <div class="warning-content">
+                <p>เรื่องราวข้างในอาจทำให้คุณนึกถึงความทรงจำบางอย่าง</p>
+                <p>ถ้ารู้สึกไม่สบายใจตรงไหน <strong>หยุดพักได้เลยนะ</strong></p>
+                <p class="warning-note">*เนื้อหาทั้งหมดเป็นส่วนหนึ่งในรายวิชา 117-102 CITIZENSHIP AND PUBLIC
+                    CONSCIOUSNESS</p>
+            </div>
+            <button class="btn-chibi-primary" onclick="enterSite()">พร้อมแล้ว ไปกันเลย ✨</button>
+        </div>
+    </div>
+
+    <!-- ===== COMPANION ===== -->
+    <div id="companion" class="companion-wrap hidden">
+        <div class="companion-chibi">
+            <div class="c-ear left"></div>
+            <div class="c-ear right"></div>
+            <div class="c-head">
+                <div class="c-eye left">
+                    <div class="c-pupil"></div>
+                </div>
+                <div class="c-eye right">
+                    <div class="c-pupil"></div>
+                </div>
+                <div class="c-cheek left"></div>
+                <div class="c-cheek right"></div>
+                <div class="c-mouth"></div>
+            </div>
+        </div>
+        <div class="companion-bubble hidden" id="companion-speech"></div>
+    </div>
+
+    <!-- ===== YOUTUBE (auto-play) ===== -->
+    <div id="youtube-player"></div>
+    <button id="sound-toggle" class="sound-btn" onclick="toggleMusic()">
+        <span id="sound-icon">�</span>
+    </button>
+
+    <!-- ===== MAIN ===== -->
+    <main id="diary-container" class="app-card">
+        <div id="progress-bar" class="progress-line"></div>
+        <div class="corner-deco top-left">✿</div>
+        <div class="corner-deco top-right">✿</div>
+        <div class="corner-deco bottom-left">❀</div>
+        <div class="corner-deco bottom-right">❀</div>
+        <div id="app-content" class="app-content"></div>
+        <div id="feedback-overlay" class="feedback-overlay hidden">
+            <div class="feedback-chibi">✨</div>
+            <h3 id="feedback-text" class="feedback-msg"></h3>
+        </div>
+        <div class="app-footer">
+            <span id="chapter-indicator" class="chapter-tag"></span>
+            <span id="save-status" class="save-tag hidden">บันทึกแล้ว ✓</span>
+        </div>
+    </main>
+
+    <!-- ===== YOUTUBE API — auto-play on load ===== -->
+    <script>
+        var player; var musicReady = false;
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('youtube-player', {
+                height: '0', width: '0', videoId: 'AAe7qPFCX_s',
+                playerVars: { playsinline: 1, controls: 0, autoplay: 1, loop: 1, playlist: 'AAe7qPFCX_s' },
+                events: {
+                    onReady: function (e) {
+                        e.target.setVolume(60);
+                        e.target.playVideo();
+                        musicReady = true;
+                        document.getElementById('sound-icon').innerText = '🔊';
+                    }
+                }
+            });
+        }
+        function toggleMusic() {
+            if (!player) return;
+            if (player.getPlayerState() === 1) {
+                player.pauseVideo();
+                document.getElementById('sound-icon').innerText = '�';
+            } else {
+                player.playVideo();
+                document.getElementById('sound-icon').innerText = '🔊';
+            }
+        }
+        var t = document.createElement('script');
+        t.src = 'https://www.youtube.com/iframe_api';
+        document.getElementsByTagName('script')[0].parentNode.insertBefore(t, document.getElementsByTagName('script')[0]);
+    </script>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
